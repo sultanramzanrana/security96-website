@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: test -f index.html && grep -q "Security Test 96" index.html
+      - run: test -f index.html && grep -q "Security96" index.html
