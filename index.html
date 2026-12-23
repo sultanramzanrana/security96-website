@@ -63,7 +63,10 @@
 <label class="perm"><input name="permission" type="checkbox" required> This is my website and I give written permission to check it.</label>
 <button class="btn" type="submit">Check my website</button>
 </form>
-<p class="sub">First place your ownership code at <b>/.well-known/security96-verify.txt</b> on your website. Need a code? <a href="mailto:ceo@msr4096.com?subject=Security96%20ownership%20code">Ask us</a>.</p>
+<p class="sub">No code yet? Make one here, then place it on your website.</p>
+<p><button class="btn" type="button" id="make-code">Make my ownership code</button></p>
+<p id="code-out" aria-live="polite"></p>
+<p class="sub">Place the code in a file at <b>/.well-known/security96-verify.txt</b> on your website, then fill the form above with the same code.</p>
 <div id="check-result" aria-live="polite"></div>
 </div></section>
 <section id="deep-review">
@@ -85,6 +88,19 @@
 </div></footer>
 <script>
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
+document.getElementById("make-code").addEventListener("click", () => {
+  const part = () => Math.random().toString(36).slice(2, 6).toUpperCase();
+  const code = "S96-" + part() + "-" + part();
+  document.querySelector('[name="ownership_code"]').value = code;
+  const blob = new Blob([code + "\n"], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "security96-verify.txt";
+  a.textContent = "Download security96-verify.txt";
+  const out = document.getElementById("code-out");
+  out.innerHTML = "Your code: <b>" + code + "</b><br>";
+  out.appendChild(a);
+});
 const CHECK_API = "https://security96-check.sultanramzanrana.workers.dev/";
 document.getElementById("check-form").addEventListener("submit", async (e) => {
   e.preventDefault();
