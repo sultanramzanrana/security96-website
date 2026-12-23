@@ -30,7 +30,7 @@
 
 <section id="report">
 <h2>Latest report</h2>
-<p class="sub">Our own website, checked with Security96.</p>
+<p class="sub">Our own website, checked with Security96 on 23 December 2026.</p>
 <div class="counts">
 <div class="count"><b>0</b><small>High</small></div>
 <div class="count"><b>0</b><small>Medium</small></div>
@@ -89,7 +89,8 @@
 <script>
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
 document.getElementById("make-code").addEventListener("click", () => {
-  const part = () => Math.random().toString(36).slice(2, 6).toUpperCase();
+  const part = () => Array.from(crypto.getRandomValues(new Uint8Array(4)),
+    (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
   const code = "S96-" + part() + "-" + part();
   document.querySelector('[name="ownership_code"]').value = code;
   const blob = new Blob([code + "\n"], { type: "text/plain" });
@@ -115,10 +116,20 @@ document.getElementById("check-form").addEventListener("submit", async (e) => {
         permission: f.get("permission") === "on" }) });
     const data = await res.json();
     if (!res.ok) { out.textContent = data.error || "Check could not run."; return; }
-    out.innerHTML = "<p><b>High " + data.counts.high + " · Medium " +
-      data.counts.medium + " · Low " + data.counts.low + "</b></p>" +
-      data.findings.map((x) => "<p>" + x.title + "<br><small>" + x.fix +
-      "</small></p>").join("");
+    out.replaceChildren();
+    const head = document.createElement("p");
+    head.textContent = "Report " + data.report_id + " · " + data.checked_at +
+      " · High " + data.counts.high + " · Medium " + data.counts.medium +
+      " · Low " + data.counts.low;
+    out.appendChild(head);
+    for (const x of data.findings) {
+      const row = document.createElement("p");
+      row.textContent = x.title;
+      const fix = document.createElement("small");
+      fix.textContent = x.fix;
+      row.append(document.createElement("br"), fix);
+      out.appendChild(row);
+    }
   } catch {
     out.textContent = "Checking service is not live yet. Please request a check by email.";
   }
