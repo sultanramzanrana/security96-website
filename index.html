@@ -1,12 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security96</title>
-</head>
-<body>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e8eef7}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{margin:0 0 8px}.sub{color:#9fb2c8}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.count{background:#16233a;border-radius:12px;padding:12px 16px;min-width:90px;text-align:center}
+.count b{display:block;font-size:24px}
+.card{background:#16233a;border-radius:12px;padding:14px 16px;margin:10px 0}
+.sev{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8fd0ff}
+footer{color:#9fb2c8;margin-top:24px;font-size:14px}
+</style></head>
+<body><main>
 <h1>Security96</h1>
-<p>Defensive security checking for our own projects. Every test needs written scope and MSR 4096 device + fingerprint approval. Targets are allowlisted only.</p>
-</body>
-</html>
+<p class="sub">Defensive security checking for our own projects. Every test needs written scope and MSR 4096 device + fingerprint approval. Allowlisted targets only.</p>
+<h2>Latest report</h2>
+<p class="sub">Target: msr-4096.pages.dev</p>
+<div class="counts">
+<div class="count"><b>0</b>High</div>
+<div class="count"><b>0</b>Medium</div>
+<div class="count"><b>0</b>Low</div>
+<div class="count"><b>3</b>Info</div>
+</div>
+<div class="card"><span class="sev">Info</span><p>All required security headers present.</p></div>
+<div class="card"><span class="sev">Info</span><p>Protected endpoint refused without a session (401).</p></div>
+<div class="card"><span class="sev">Info</span><p>Safe live checks done: HTTPS redirect, headers, sensitive paths, auth refusal.</p></div>
+<h2>Check your website</h2>
+<p class="sub">We check your website only when you ask us to, with your written permission. You receive a clear report: what is safe, what needs fixing, and the fix step for each point.</p>
+<div class="card">
+<p><b>How it works</b></p>
+<p>1. You send your website address and confirm you own it.<br>
+2. We give you one small code to place on your website, so we know it is really yours.<br>
+3. We run gentle checks only. We never try to log in to your accounts.<br>
+4. You receive your report with clear fix steps.</p>
+<p><a href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request" style="color:#8fd0ff">Request a website check</a></p>
+</div>
+<footer>Security96 is part of the 96 Security Ecosystem.</footer>
+</main></body></html>
