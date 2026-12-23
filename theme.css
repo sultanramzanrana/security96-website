@@ -31,3 +31,8 @@ h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px;max-wid
 footer{border-top:1px solid var(--border);color:var(--muted);padding:28px 0;font-size:14px}
 .foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.foot nav{margin-left:auto;display:flex;gap:16px}
 @media(max-width:640px){.nav-links a:not(.btn){display:none}.hero{padding:48px 0 32px}}
+.check-form{display:grid;gap:12px;max-width:520px;margin:20px auto;text-align:left}
+.check-form input[type=url],.check-form input[type=email],.check-form input:not([type]){padding:13px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;width:100%}
+.perm{color:var(--muted);font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.check-form .btn{border:0;cursor:pointer;font-size:16px}
+#check-result{color:var(--muted);margin-top:16px}

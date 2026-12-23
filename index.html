@@ -55,8 +55,16 @@
 
 <section><div class="cta">
 <h2>Check your website</h2>
-<p class="sub">One clear report. No confusion, no technical fog.</p>
-<a class="btn" href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request">Request a website check</a>
+<p class="sub">Enter your website, confirm it is yours, and get your report here.</p>
+<form id="check-form" class="check-form">
+<input name="url" type="url" required placeholder="https://yourwebsite.com" aria-label="Website address">
+<input name="email" type="email" required placeholder="Your email" aria-label="Your email">
+<input name="ownership_code" required placeholder="Ownership code from your website" aria-label="Ownership code">
+<label class="perm"><input name="permission" type="checkbox" required> This is my website and I give written permission to check it.</label>
+<button class="btn" type="submit">Check my website</button>
+</form>
+<p class="sub">First place your ownership code at <b>/.well-known/security96-verify.txt</b> on your website. Need a code? <a href="mailto:ceo@msr4096.com?subject=Security96%20ownership%20code">Ask us</a>.</p>
+<div id="check-result" aria-live="polite"></div>
 </div></section>
 </main>
 
@@ -66,5 +74,27 @@
 </div></footer>
 <script>
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
+const CHECK_API = "https://security96-check.sultanramzanrana.workers.dev/";
+document.getElementById("check-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const out = document.getElementById("check-result");
+  const f = new FormData(e.target);
+  out.textContent = "Checking your website...";
+  try {
+    const res = await fetch(CHECK_API, { method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ url: f.get("url"), email: f.get("email"),
+        ownership_code: f.get("ownership_code"),
+        permission: f.get("permission") === "on" }) });
+    const data = await res.json();
+    if (!res.ok) { out.textContent = data.error || "Check could not run."; return; }
+    out.innerHTML = "<p><b>High " + data.counts.high + " · Medium " +
+      data.counts.medium + " · Low " + data.counts.low + "</b></p>" +
+      data.findings.map((x) => "<p>" + x.title + "<br><small>" + x.fix +
+      "</small></p>").join("");
+  } catch {
+    out.textContent = "Checking service is not live yet. Please request a check by email.";
+  }
+});
 </script>
 </body></html>
