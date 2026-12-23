@@ -1,47 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security96</title>
+<title>Security96 — Website Security Checking</title>
+<meta name="description" content="Security96 checks websites for security weaknesses and gives a clear report with fix steps. Customer websites are checked only with written permission.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#0b1220">
-<style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e8eef7}
-main{max-width:760px;margin:0 auto;padding:24px 16px}
-h1{margin:0 0 8px}.sub{color:#9fb2c8}
-.counts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.count{background:#16233a;border-radius:12px;padding:12px 16px;min-width:90px;text-align:center}
-.count b{display:block;font-size:24px}
-.card{background:#16233a;border-radius:12px;padding:14px 16px;margin:10px 0}
-.sev{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8fd0ff}
-footer{color:#9fb2c8;margin-top:24px;font-size:14px}
-</style></head>
-<body><main>
-<h1>Security96</h1>
-<p class="sub">Defensive security checking for our own projects. Every test needs written scope and MSR 4096 device + fingerprint approval. Allowlisted targets only.</p>
+<meta name="theme-color" content="#070d18">
+<link rel="stylesheet" href="theme.css"></head>
+<body>
+<header class="nav"><div class="nav-in">
+<a class="brand" href="./"><img src="icon.svg" alt="">Security<span>96</span></a>
+<nav class="nav-links">
+<a href="#report">Latest report</a>
+<a href="#how">How it works</a>
+<a class="btn" href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request">Request a check</a>
+</nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1>Know your website is <span>safe</span>, before someone else finds out it is not.</h1>
+<p>Security96 checks a website for security weaknesses and gives a clear report: what is safe, what needs fixing, and the fix step for every point.</p>
+<a class="btn" href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request">Request a website check</a>
+<div class="badges">
+<span class="badge">Written permission only</span>
+<span class="badge">No login attempts</span>
+<span class="badge">Clear fix steps</span>
+<span class="badge">Protected by MSR 4096</span>
+</div></div>
+
+<section id="report">
 <h2>Latest report</h2>
-<p class="sub">Target: msr-4096.pages.dev</p>
+<p class="sub">Our own website, checked with Security96.</p>
 <div class="counts">
-<div class="count"><b>0</b>High</div>
-<div class="count"><b>0</b>Medium</div>
-<div class="count"><b>0</b>Low</div>
-<div class="count"><b>3</b>Info</div>
+<div class="count"><b>0</b><small>High</small></div>
+<div class="count"><b>0</b><small>Medium</small></div>
+<div class="count"><b>0</b><small>Low</small></div>
+<div class="count"><b>3</b><small>Info</small></div>
 </div>
-<div class="card"><span class="sev">Info</span><p>All required security headers present.</p></div>
-<div class="card"><span class="sev">Info</span><p>Protected endpoint refused without a session (401).</p></div>
-<div class="card"><span class="sev">Info</span><p>Safe live checks done: HTTPS redirect, headers, sensitive paths, auth refusal.</p></div>
+<div class="grid">
+<div class="card"><h3>Security headers</h3><p>All required security headers are present and correct.</p></div>
+<div class="card"><h3>Private areas protected</h3><p>Protected pages refuse visitors who are not signed in.</p></div>
+<div class="card"><h3>Safe checks only</h3><p>HTTPS, headers, exposed files and access control were checked gently, with permission.</p></div>
+</div></section>
+
+<section id="how">
+<h2>How it works</h2>
+<p class="sub">We check your website only when you ask us to.</p>
+<div class="steps">
+<div class="step"><b>You ask</b>Send your website address and confirm in writing that it is yours.</div>
+<div class="step"><b>You prove ownership</b>Place one small code we give you on your website.</div>
+<div class="step"><b>We check gently</b>Safe checks only. We never try to log in to your accounts.</div>
+<div class="step"><b>You get the report</b>Clear results with a fix step for every point.</div>
+</div></section>
+
+<section><div class="cta">
 <h2>Check your website</h2>
-<p class="sub">We check your website only when you ask us to, with your written permission. You receive a clear report: what is safe, what needs fixing, and the fix step for each point.</p>
-<div class="card">
-<p><b>How it works</b></p>
-<p>1. You send your website address and confirm you own it.<br>
-2. We give you one small code to place on your website, so we know it is really yours.<br>
-3. We run gentle checks only. We never try to log in to your accounts.<br>
-4. You receive your report with clear fix steps.</p>
-<p><a href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request" style="color:#8fd0ff">Request a website check</a></p>
-</div>
-<footer>Security96 is part of the 96 Security Ecosystem.</footer>
+<p class="sub">One clear report. No confusion, no technical fog.</p>
+<a class="btn" href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request">Request a website check</a>
+</div></section>
 </main>
+
+<footer><div class="wrap foot">
+<span>Security96 — part of the 96 Security Ecosystem.</span>
+<nav><a href="#report">Latest report</a><a href="#how">How it works</a></nav>
+</div></footer>
 <script>
 if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
 </script>
