@@ -2,6 +2,9 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security96</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0b1220">
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e8eef7}
 main{max-width:760px;margin:0 auto;padding:24px 16px}
@@ -38,4 +41,8 @@ footer{color:#9fb2c8;margin-top:24px;font-size:14px}
 <p><a href="mailto:ceo@msr4096.com?subject=Security96%20website%20check%20request" style="color:#8fd0ff">Request a website check</a></p>
 </div>
 <footer>Security96 is part of the 96 Security Ecosystem.</footer>
-</main></body></html>
+</main>
+<script>
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js"); }
+</script>
+</body></html>
