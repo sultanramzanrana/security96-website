@@ -1,8 +1,8 @@
-const CACHE = "security96-v16";
+const CACHE = "security96-v17";
 const ASSETS = ["./", "index.html", "features.html", "privacy.html",
-  "terms.html", "support.html", "app.js?v=20261226d", "theme.css?v=20261226d",
+  "terms.html", "support.html", "app.js?v=20261226e", "theme.css?v=20261226e",
   "manifest.json", "icon.svg", "dashboard.html",
-  "admin.html", "dashboard.js?v=20261226d"];
+  "admin.html", "dashboard.js?v=20261226e"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));

@@ -21,10 +21,10 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://security.msr4096.com/#website","url":"https://security.msr4096.com/","name":"96 Security","description":"Free website security check for owners: 96 Security finds weaknesses, counts them by severity, and gives a fix step for every finding. Permission only.","publisher":{"@id":"https://msr4096.com/#organization"}},{"@type":"Organization","@id":"https://msr4096.com/#organization","name":"96 MSR 4096","url":"https://msr4096.com/","email":"ceo@msr4096.com"},{"@type":"Service","@id":"https://security.msr4096.com/#service","name":"96 Security website security check","serviceType":"Website security checking","url":"https://security.msr4096.com/","provider":{"@id":"https://msr4096.com/#organization"},"description":"Free website security check for owners: 96 Security finds weaknesses, counts them by severity, and gives a fix step for every finding. Permission only.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Basic check free for your own website"}},{"@type":"FAQPage","@id":"https://security.msr4096.com/#faq","mainEntity":[{"@type":"Question","name":"Is the basic check free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The basic check on this page is free for your own website."}},{"@type":"Question","name":"Do you try to log in?","acceptedAnswer":{"@type":"Answer","text":"Never in the basic check. Login checks happen only in a deep review, with your written agreement and your test accounts."}},{"@type":"Question","name":"Can I check a website I do not own?","acceptedAnswer":{"@type":"Answer","text":"No. Ownership proof and written permission are required, every time."}},{"@type":"Question","name":"What do I get?","acceptedAnswer":{"@type":"Answer","text":"A report with a number, the time, every finding counted by severity, and a fix step for each one."}}]}]}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#070d18">
+<meta name="theme-color" content="#061633">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://security96-check.sultanramzanrana.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preload" as="style" href="theme.css?v=20261226d"><link rel="stylesheet" href="theme.css?v=20261226d"></head>
+<link rel="preload" as="style" href="theme.css?v=20261226e"><link rel="stylesheet" href="theme.css?v=20261226e"></head>
 <body>
 <header class="nav"><div class="nav-in">
 <a class="brand" href="./"><img src="icon.svg" alt=""><span>96</span> Security</a>
@@ -71,7 +71,7 @@
 <h2>Check your website</h2>
 <p class="sub">Enter your website, confirm it is yours, and get your report here.</p>
 <form id="check-form" class="check-form">
-<input name="url" type="url" autocomplete="url" required placeholder="https://yourwebsite.com" aria-label="Website address">
+<input name="url" type="url" autocomplete="off" required placeholder="https://yourwebsite.com" aria-label="Website address">
 <input name="email" type="email" autocomplete="email" required placeholder="Your email" aria-label="Your email">
 <input name="ownership_code" type="text" autocomplete="off" required placeholder="Ownership code from your website" aria-label="Ownership code">
 <label class="perm"><input id="permission" name="permission" type="checkbox"> This is my website and I give written permission to check it.</label>
@@ -106,5 +106,5 @@
 </main>
 
 <footer><div class="wrap foot"><span>96 Security — part of the 96 Security Ecosystem.</span><nav class="foot-links" aria-label="Footer"><a href="dashboard.html">My dashboard</a><a href="features.html">Features</a><a href="https://msr4096.com/projects.html">Projects</a><a href="https://msr4096.com/blog/index.html">Blog</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer>
-<script src="app.js?v=20261226d" defer></script>
+<script src="app.js?v=20261226e" defer></script>
 </body></html>
