@@ -20,10 +20,10 @@ section{padding:44px 0}
 h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px;max-width:720px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
-.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);margin:0}
+.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);margin:0;overflow-wrap:break-word}
 .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:20px 0}
 .count{background:var(--panel2);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center}
-.count b{display:block;font-size:36px}.count small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.count b{display:block;font-size:36px;overflow-wrap:anywhere}.count small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .step{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;color:var(--muted)}
 .step b{color:var(--text);display:block;margin-bottom:6px}
@@ -56,9 +56,7 @@ footer p{text-align:center;margin:0;padding:0 20px}
 /* browser recheck fixes 2026-12-26 */
 html{scroll-padding-top:96px}
 section[id]{scroll-margin-top:96px}
-.count b{overflow-wrap:anywhere}
 #service-status{font-size:clamp(22px,4vw,36px);line-height:1.2}
-.card p{overflow-wrap:break-word}
 #service-msg{margin-top:10px;color:var(--accent2);min-height:1.2em}
 .perm input{margin-top:4px;flex:none}
 
@@ -69,4 +67,13 @@ section[id]{scroll-margin-top:96px}
 #code-out,.cta p,.cta b{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 #code-out b{display:block;margin:6px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
 .check-form input{min-width:0}
-body{overflow-x:hidden}
+
+/* overflow-fix2 2026-12-26: grid item min-width:auto let long code force width; force shrink+break */
+html,body{overflow-x:clip;max-width:100%}
+.check-form>*{min-width:0;max-width:100%}
+#code-out{min-width:0;width:100%;overflow-wrap:anywhere;word-break:break-all}
+#code-out b,#code-out a{overflow-wrap:anywhere;word-break:break-all;max-width:100%}
+.sub,.sub b{overflow-wrap:anywhere;word-break:break-all}
+
+/* link-distinction fix 2026-12-26: inline text links not color-only (audit) */
+p a:not(.btn):not(.btnx),li a:not(.btn):not(.btnx),.note a,.sub a:not(.btn){text-decoration:underline;text-underline-offset:3px;font-weight:700}
