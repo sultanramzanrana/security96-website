@@ -1,5 +1,5 @@
-const CACHE = "security96-v3";
-const ASSETS = ["theme.css", "manifest.json", "icon.svg"];
+const CACHE = "security96-v4";
+const ASSETS = ["app.js", "theme.css", "manifest.json", "icon.svg"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
