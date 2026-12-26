@@ -1,7 +1,7 @@
 :root{--bg:#070d18;--panel:#0e1930;--panel2:#12233f;--text:#eef4fc;--muted:#a7b8cf;--accent:#f5a623;--accent2:#57c7ff;--border:#1e3357}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-.nav{position:sticky;top:0;background:rgba(7,13,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,13,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .nav-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
 .brand{font-weight:800;font-size:20px;color:var(--text);display:flex;align-items:center;gap:10px}
 .brand img{width:34px;height:34px}.brand span{color:var(--accent)}
@@ -52,3 +52,15 @@ footer p{text-align:center;margin:0;padding:0 20px}
 @media(max-width:640px){.page{padding:24px 16px 44px}.btnx{display:block;text-align:center}}
 
 .report-card{margin:0 0 16px;text-align:left}.report-card .btn{margin:4px 6px 4px 0}h1{font-size:clamp(30px,6vw,46px);margin:0 0 10px}
+
+/* browser recheck fixes 2026-12-26 */
+html{scroll-padding-top:96px}
+section[id]{scroll-margin-top:96px}
+.count b{overflow-wrap:anywhere}
+#service-status{font-size:clamp(22px,4vw,36px);line-height:1.2}
+.card p{overflow-wrap:break-word}
+#service-msg{margin-top:10px;color:var(--accent2);min-height:1.2em}
+.perm input{margin-top:4px;flex:none}
+
+/* anchor-offset-v2 2026-12-26: wrapped nav is taller, headings must clear it */
+@media(max-width:900px){html{scroll-padding-top:190px}section[id]{scroll-margin-top:190px}}
