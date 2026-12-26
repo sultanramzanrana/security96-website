@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My dashboard — 96 Security</title><meta name="description" content="Your 96 Security reports, saved on your device.">
+<meta name="robots" content="noindex, nofollow"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#070d18">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://security96-check.sultanramzanrana.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self' mailto:">
+<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="theme.css"></head>
+<body data-page="customer"><header class="nav"><div class="nav-in"><a class="brand" href="./"><img src="icon.svg" alt=""><span>96</span> Security</a>
+<nav class="nav-links"><a href="./">Check</a><a href="dashboard.html">My dashboard</a><a href="admin.html">Admin</a><a class="btn" href="./#how">How it works</a></nav></div></header>
+<main class="wrap"><section><h1>My dashboard</h1>
+<p class="sub">Your reports are saved on this device only. We cannot read them.</p>
+<div class="counts">
+<div class="count"><b id="stat-reports">0</b><small>Reports</small></div>
+<div class="count"><b id="stat-sites">0</b><small>Websites</small></div>
+<div class="count"><b id="stat-high">0</b><small>High findings</small></div>
+<div class="count"><b id="stat-last">—</b><small>Last check</small></div></div>
+<p><a class="btn" href="./">Check a website</a> <button class="btn" type="button" id="download-all">Download my reports</button> <button class="btn" type="button" id="clear-all">Delete all reports</button></p>
+<h2>My reports</h2><div id="reports" aria-live="polite"></div>
+</section></main><footer><div class="wrap foot"><span>96 Security — part of the 96 Security Ecosystem.</span><nav><a href="dashboard.html">My dashboard</a><a href="admin.html">Admin</a><a href="support.html">Support</a></nav></div></footer><script src="dashboard.js"></script></body></html>

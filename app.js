@@ -69,6 +69,15 @@ if (checkForm) {
           permission: f.get("permission") === "on" }) });
       const data = await readJson(res);
       if (!res.ok) { out.textContent = data.error || "Check could not run."; return; }
+      try {
+        const key = "security96-reports";
+        const old = JSON.parse(localStorage.getItem(key) || "[]");
+        const list = Array.isArray(old) ? old : [];
+        list.unshift({ target: data.target || String(f.get("url") || ""),
+          report_id: data.report_id || "", checked_at: data.checked_at || "",
+          counts: data.counts || {}, findings: Array.isArray(data.findings) ? data.findings : [] });
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 50)));
+      } catch {}
       const counts = data.counts || {};
       const findings = Array.isArray(data.findings) ? data.findings : [];
       out.replaceChildren();
@@ -86,6 +95,10 @@ if (checkForm) {
         row.append(document.createElement("br"), fix);
         out.appendChild(row);
       }
+      const saved = document.createElement("p");
+      const link = document.createElement("a");
+      link.href = "dashboard.html"; link.textContent = "Saved in My dashboard";
+      saved.appendChild(link); out.appendChild(saved);
     } catch {
       out.textContent = "Checking service is not live yet. Please request a check by email.";
     } finally {

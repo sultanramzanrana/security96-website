@@ -50,3 +50,5 @@ footer{border-top:1px solid var(--border);color:var(--muted);padding:28px 0;font
 .foot-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:18px 20px}
 footer p{text-align:center;margin:0;padding:0 20px}
 @media(max-width:640px){.page{padding:24px 16px 44px}.btnx{display:block;text-align:center}}
+
+.report-card{margin:0 0 16px;text-align:left}.report-card .btn{margin:4px 6px 4px 0}h1{font-size:clamp(30px,6vw,46px);margin:0 0 10px}
