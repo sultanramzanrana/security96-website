@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin dashboard — 96 Security</title><meta name="description" content="96 Security admin dashboard.">
+<title>Service status — 96 Security</title><meta name="description" content="96 Security public service status. Private admin tools require fingerprint sign-in.">
 <meta name="robots" content="noindex, nofollow"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#070d18">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://security96-check.sultanramzanrana.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self' mailto:">
 <meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="theme.css"></head>
 <body data-page="admin"><header class="nav"><div class="nav-in"><a class="brand" href="./"><img src="icon.svg" alt=""><span>96</span> Security</a>
-<nav class="nav-links"><a href="./">Check</a><a href="dashboard.html">My dashboard</a><a href="admin.html">Admin</a><a class="btn" href="./#how">How it works</a></nav></div></header>
-<main class="wrap"><section><h1>Admin dashboard</h1>
-<p class="sub">Service control for 96 Security. Customer reports stay on customer devices — this page cannot read them.</p>
+<nav class="nav-links" aria-label="Primary"><a href="./#report">Latest report</a><a href="./#how">How it works</a><a href="features.html">Features</a><a href="https://msr4096.com/projects.html">Projects</a><a href="https://msr4096.com/blog/index.html">Blog</a><a href="dashboard.html">My dashboard</a><a class="btn" href="./#check">Check my website</a></nav></div></header>
+<main class="wrap"><section><h1>Service status</h1>
+<p class="sub">Public service status for 96 Security. This page shows status only — no controls and no customer reports. Customer reports stay on customer devices. Real admin controls are in 96 admin, fingerprint protected.</p>
 <div class="counts">
 <div class="count"><b id="stat-reports">0</b><small>Reports on this device</small></div>
 <div class="count"><b id="stat-sites">0</b><small>Websites checked here</small></div>
 <div class="count"><b id="stat-high">0</b><small>High findings here</small></div>
-<div class="count"><b id="service-status">Checking</b><small>Check service</small></div></div>
+<div class="count"><b id="service-status">—</b><small>Check service</small></div></div>
 <div class="grid">
-<div class="card"><h3>Ownership codes</h3><p>Owners make a code on the home page, place it at /.well-known/security96-verify.txt, then run the check. Codes expire in 30 minutes and work once.</p><p><a class="btn" href="./">Open check page</a></p></div>
+<div class="card"><h3>Ownership codes</h3><p>Owners make a code on the home page, place it at /.well-known/security96-verify.txt, then run the check. Codes expire in 30 minutes and work once.</p><p><a class="btn" href="./#check">Open check page</a></p></div>
 <div class="card"><h3>Reports</h3><p>Every finished check is saved on the owner's device and shown in My dashboard with counts and fix steps.</p><p><a class="btn" href="dashboard.html">Open reports</a></p></div>
 <div class="card"><h3>96 admin</h3><p>All 19 products, service on/off, fingerprint protected.</p><p><a class="btn" href="https://msr4096.com/admin">Open 96 admin</a></p></div>
-<div class="card"><h3>Service</h3><p id="service-detail">Checking the live service…</p><p><button class="btn" type="button" id="recheck-service">Check again</button></p></div>
+<div class="card"><h3>Service</h3><p id="service-detail">Checking the live service…</p><p id="service-msg" aria-live="polite"></p><p><button class="btn" type="button" id="recheck-service">Check again</button></p></div>
 </div>
 <h2>Reports on this device</h2><div id="reports" aria-live="polite"></div>
-</section></main><footer><div class="wrap foot"><span>96 Security — part of the 96 Security Ecosystem.</span><nav><a href="dashboard.html">My dashboard</a><a href="admin.html">Admin</a><a href="support.html">Support</a></nav></div></footer><script src="dashboard.js"></script></body></html>
+</section></main><footer><div class="wrap foot"><span>96 Security — part of the 96 Security Ecosystem.</span><nav class="foot-links" aria-label="Footer"><a href="dashboard.html">My dashboard</a><a href="features.html">Features</a><a href="https://msr4096.com/projects.html">Projects</a><a href="https://msr4096.com/blog/index.html">Blog</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer><script src="dashboard.js"></script></body></html>
