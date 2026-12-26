@@ -1,4 +1,4 @@
-const CACHE = "security96-v4";
+const CACHE = "security96-v5";
 const ASSETS = ["app.js", "theme.css", "manifest.json", "icon.svg"];
 self.addEventListener("install", (e) => {
   self.skipWaiting();
