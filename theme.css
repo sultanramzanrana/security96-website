@@ -64,3 +64,9 @@ section[id]{scroll-margin-top:96px}
 
 /* anchor-offset-v2 2026-12-26: wrapped nav is taller, headings must clear it */
 @media(max-width:900px){html{scroll-padding-top:190px}section[id]{scroll-margin-top:190px}}
+
+/* online-check fix 2026-12-26: long ownership code/path must wrap on mobile */
+#code-out,.cta p,.cta b{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+#code-out b{display:block;margin:6px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
+.check-form input{min-width:0}
+body{overflow-x:hidden}

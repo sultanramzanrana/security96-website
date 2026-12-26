@@ -1,4 +1,4 @@
-const CACHE = "security96-v13";
+const CACHE = "security96-v14";
 const ASSETS = ["./", "index.html", "features.html", "privacy.html",
   "terms.html", "support.html", "app.js?v=20261226b", "theme.css?v=20261226b",
   "manifest.json", "icon.svg", "dashboard.html",
