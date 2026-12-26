@@ -59,9 +59,9 @@
 <h2>Check your website</h2>
 <p class="sub">Enter your website, confirm it is yours, and get your report here.</p>
 <form id="check-form" class="check-form">
-<input name="url" type="url" required placeholder="https://yourwebsite.com" aria-label="Website address">
-<input name="email" type="email" required placeholder="Your email" aria-label="Your email">
-<input name="ownership_code" required placeholder="Ownership code from your website" aria-label="Ownership code">
+<input name="url" type="url" autocomplete="url" required placeholder="https://yourwebsite.com" aria-label="Website address">
+<input name="email" type="email" autocomplete="email" required placeholder="Your email" aria-label="Your email">
+<input name="ownership_code" type="text" autocomplete="off" required placeholder="Ownership code from your website" aria-label="Ownership code">
 <label class="perm"><input name="permission" type="checkbox" required> This is my website and I give written permission to check it.</label>
 <button class="btn" type="submit">Check my website</button>
 </form>
